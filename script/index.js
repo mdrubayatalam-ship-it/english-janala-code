@@ -4,18 +4,33 @@ const loadLessons = () => {
      .then((json)=>displayLesson(json.data));
 };
 
-const loadLevelWord = (id)=>
+const loadLevelWord = (id,clickedBtn)=>
 {
     const url = `https://openapi.programming-hero.com/api/level/${id}`;
     fetch(url)
     .then(res=>res.json())
-    .then(data=>displayLevelWord(data.data));
+    .then(data=>displayLevelWord(data.data,clickedBtn));
 };
 
 
-const displayLevelWord = (words)=>{
+const displayLevelWord = (words, clickedBtn)=>{
     const wordContainer = document.getElementById("word-container");
     wordContainer.innerHTML = "";
+ 
+    if(words.length === 0)
+    {
+      wordContainer.innerHTML = `        <div class=" text-center col-span-full rounded py-10 space-y-5">
+               <img class="mx-auto" src="assets/alert-error.png" alt="">
+              <p class="font-bangla text-xl font-medium text-gray-400">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+              <h2 class="font-bangla text-3xl font-bold">নেক্সট Lesson এ যান</h2>
+        </div>`;
+
+    }
+    
+    // lesson select when clicked
+    const allButtons = document.querySelectorAll("#level-container button");
+    allButtons.forEach(btn => btn.classList.add("btn-outline"));
+    if(clickedBtn) clickedBtn.classList.remove("btn-outline");
 
     words.forEach(word=>{
         // console.log(word);
@@ -45,7 +60,7 @@ const displayLesson = (lessons) => {
     for(let lesson of lessons)
      {   const btnDiv = document.createElement("div");
         btnDiv.innerHTML = `
-        <button onclick= "loadLevelWord(${lesson.level_no})" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i> Lesson - ${lesson.level_no}</button>`;
+        <button onclick= "loadLevelWord(${lesson.level_no}, this)" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i> Lesson - ${lesson.level_no}</button>`;
 
         levelContainer.append(btnDiv);
      }  
