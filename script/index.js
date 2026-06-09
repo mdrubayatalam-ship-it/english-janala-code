@@ -37,9 +37,9 @@ const displayLevelWord = (words, clickedBtn)=>{
       const card = document.createElement("div")
       card.innerHTML = `
             <div class="bg-white text-center py-10 px-5 rounded-xl shadow-sm space-y-4">
-            <h2 class="text-3xl font-semibold ">${word.word}</h2>
+            <h2 class="text-3xl font-semibold ">${word.word?word.word : "শব্দ পাওয়া যায়নি"}</h2>
             <p>Meaning / Pronunciation </p>
-            <div class="font-bangla text-2xl font-semibold">"${word.meaning} / ${word.pronunciation}"</div>
+            <div class="font-bangla text-2xl font-semibold">"${word.meaning ?word.meaning : "অর্থ পাওয়া যায়নি"} / ${word.pronunciation ?word.pronunciation : "উচ্চারণ পাওয়া যায়নি"}"</div>
                 <div class="flex justify-between items-center">
         <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-circle-info"></i></button>
         <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-volume-high"></i></button>
