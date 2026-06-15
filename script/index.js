@@ -4,12 +4,65 @@ const loadLessons = () => {
      .then((json)=>displayLesson(json.data));
 };
 
+const manageSpinner = (status) => {
+     if(status == true)
+     {
+         document.getElementById("spinner").classList.remove("hidden");
+         document.getElementById("word-container").classList.add("hidden");
+     }
+     else
+     {
+         document.getElementById("word-container").classList.remove("hidden");
+         document.getElementById("spinner").classList.add("hidden");
+     }
+}
+
+const createElement = (arr) => {
+     const htmlElement = arr.map(el=> `<span class = "btn bg-[#1A91FF10] hover:bg-[#1A91FF80] active:bg-sky-700">${el}</span>`);
+     return htmlElement.join(" ");
+};
+
 const loadLevelWord = (id,clickedBtn)=>
-{
+{ 
+    manageSpinner(true);
     const url = `https://openapi.programming-hero.com/api/level/${id}`;
     fetch(url)
     .then(res=>res.json())
     .then(data=>displayLevelWord(data.data,clickedBtn));
+};
+
+
+const loadWordDetail = async(id) =>{
+  
+    const url = `https://openapi.programming-hero.com/api/word/${id}`;
+    
+    const res = await fetch(url);
+    const details = await res.json();
+    displayWordDetails(details.data);
+      
+};
+
+const displayWordDetails = (word) => {
+  
+    console.log(word);
+    const detailsBox = document.getElementById("details-container");
+    detailsBox.innerHTML = `  
+      <div><h2 class="text-2xl font-bold"> ${word.word} (<i class="fa-solid fa-microphone-lines"></i> : ${word.pronunciation})</h2></div>
+      <div>
+        <h2 class="font-bold">Meaning</h2>
+        <p> ${word.meaning} </p>
+      </div>  
+      <div>
+        <h2 class="font-bold">Example</h2>
+        <p> ${word.sentence} </p>
+      </div>  
+      <div class="space-x-2">
+        <h2 class="font-bold mb-2">Synonyms</h2>
+        <div>${createElement(word.synonyms)}</div>
+      </div>   `;
+    document.getElementById("word_modal").showModal();
+    
+    
 };
 
 
@@ -41,7 +94,7 @@ const displayLevelWord = (words, clickedBtn)=>{
             <p>Meaning / Pronunciation </p>
             <div class="font-bangla text-2xl font-semibold">"${word.meaning ?word.meaning : "অর্থ পাওয়া যায়নি"} / ${word.pronunciation ?word.pronunciation : "উচ্চারণ পাওয়া যায়নি"}"</div>
                 <div class="flex justify-between items-center">
-        <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-circle-info"></i></button>
+        <button onclick="loadWordDetail(${word.id})" class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-circle-info"></i></button>
         <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80]"><i class="fa-solid fa-volume-high"></i></button>
     </div>
         </div>
@@ -49,8 +102,14 @@ const displayLevelWord = (words, clickedBtn)=>{
     wordContainer.append(card);  
         
     }) 
+
+    manageSpinner(false);
     
 };
+
+
+
+  
 
 const displayLesson = (lessons) => {
     // console.log(lessons);
