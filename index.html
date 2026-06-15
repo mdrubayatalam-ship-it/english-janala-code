@@ -72,7 +72,7 @@
                  <input class="p-1" type="password" name="" id="">
             </fieldset>
                                             
-            <button class="btn btn-primary mt-4">Get Started</button>
+            <button class="btn btn-primary mt-[20px]">Get Started</button>
            
 
           </div>
@@ -84,13 +84,22 @@
     
 
     <section>
-               <h2 class="text-5xl font-bold mb-8 text-center mt-4"><span class="text-sky-400">Let's</span> Learn Vocabularies !</h2>
+               <h2 class="text-5xl font-bold  py-[50px] text-center mt-4"><span class="text-sky-400">Let's</span> Learn Vocabularies !</h2>
                <div id="level-container" class="flex flex-wrap justify-center gap-3">
 
                </div>
     </section>
 
-        <section id="spinner" class="flex justify-center items-center py-10 hidden" >
+    <div class="join flex justify-center items-center py-11">
+  <div>
+    <label class="input validator join-item">
+      <input id="input-search" type="text" placeholder="search Vocabularies" required />
+    </label>
+  </div>
+  <button id="btn-search" class="btn btn-primary join-item">Search</button>
+</div>
+
+    <section id="spinner" class="flex justify-center items-center py-10 hidden" >
            <span class="loading loading-bars loading-xl"></span>
     </section>
 
@@ -143,6 +152,50 @@
     </div>
   </div>
 </dialog>
+
+  <section class="mt-[100px] mb-[180px]">
+       <div>
+                <h2 class="text-5xl font-bold mb-8 text-center mb-[100px] space-y-10"><span class="text-sky-400">Frequently</span> Learn Vocabularies !</h2>
+                <button class="font-semibold hover:bg-[#1A91FF80] bg-gray-200 p-6 w-11/12 mx-auto text-left rounded-lg my-6 grid grid-cols-1 md:grid-cols-3 gap-5 align-middle ">1. How can I start learning English on this website?</button>
+                <button class="font-semibold hover:bg-[#1A91FF80] bg-gray-200 p-6 w-11/12 mx-auto text-left rounded-lg my-6 grid grid-cols-1 md:grid-cols-3 gap-5 align-middle ">2. Is this website free to use?</button>
+                <button class="font-semibold hover:bg-[#1A91FF80] bg-gray-200 p-6 w-11/12 mx-auto text-left rounded-lg my-6 grid grid-cols-1 md:grid-cols-3 gap-5 align-middle ">3. Do I need to create an account?</button>
+                <button class="font-semibold hover:bg-[#1A91FF80] bg-gray-200 p-6 w-11/12 mx-auto text-left rounded-lg my-6 grid grid-cols-1 md:grid-cols-3 gap-5 align-middle ">4. How can I build my English vocabulary?</button>
+                <button class="font-semibold hover:bg-[#1A91FF80] bg-gray-200 p-6 w-11/12 mx-auto text-left rounded-lg my-6 grid grid-cols-1 md:grid-cols-3 gap-5 align-middle ">5. Do you offer certificates for completed courses?</button>
+       </div>
+          
+  </section>
+
+
+</footer>
+<footer class="footer text-base-content border-base-300 border-t px-10 py-10">
+  <aside class="flex flex-col sm:flex-row justify-between items-center w-full gap-6 py-11">
+    <div class="text-center sm:text-left space-y-4">
+    <a class="flex justify-center sm:justify-start items-center space-x-1 text-xl">
+        <span class="font-semibold">English</span>
+        <img src="assets/logo.png" alt="">
+        <span class="font-bangla font-semibold">জানালা</span>
+      </a>
+      <p class="font-semibold font-bangla" >ইংরেজি শিখুন সহজে</p>
+      <span class="text-sm">Providing ED-Tech Applications since 2025</span>
+    </div>
+
+    <div class="text-center sm:text-right space-y-2">
+       <p>follow us</p>
+       <span class="flex space-x-3">
+         <a href=""><img src="assets/fb-thumb.png" alt=""></a>
+         <a href=""><img src="assets/youtube-thumb.png" alt=""></a>
+       <a href=""><img src="assets/instagram-thumb.png" alt=""></a>
+       <a href=""><img src="assets/github-thumb.png" alt=""></a>
+       </span>
+
+    </div>
+
+
+  </aside>
+         
+</footer>
+
+
 
     <script src="script/index.js"></script>
 
